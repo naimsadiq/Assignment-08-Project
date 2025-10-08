@@ -1,0 +1,137 @@
+import React from "react";
+import downloadIcon from "../assets/icon-downloads.png";
+import ratingIcon from "../assets/icon-ratings.png";
+import iconReview from "../assets/icon-review.png";
+import { useLoaderData, useParams } from "react-router";
+import {
+  Area,
+  Bar,
+  CartesianGrid,
+  ComposedChart,
+  Legend,
+  Line,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+
+const AppDetails = () => {
+  const appsData = useLoaderData();
+  const { id } = useParams();
+  const appData = appsData.find((app) => app.id === parseInt(id));
+  // console.log(appData);
+  const {
+    image,
+    downloads,
+    ratingAvg,
+    companyName,
+    title,
+    size,
+    reviews,
+    description,
+    ratings,
+  } = appData;
+
+  return (
+    <div className="bg-[#f5f5f5] pb-10">
+      <div className="md:max-w-10/12 mx-auto pt-20 px-3 md:px-0">
+        <div className=" pb-10 flex justify-between items-center border-b-1 border-[#001931]">
+          <div className="flex md:flex-row flex-col gap-10">
+            <div className="md:w-[300px] w-20">
+              <img
+                className="rounded-[6px] w-full object-center"
+                src={image}
+                alt=""
+              />
+            </div>
+            <div>
+              <div className="border-b-1 border-[#001931] pb-8">
+                <h3 className="text-3xl font-bold text-[#001931] ">{title}</h3>
+                <p className="text-xl text-[#627382] ">
+                  Developed by{" "}
+                  <span className="font-semibold bg-linear-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent ">
+                    {companyName}
+                  </span>
+                </p>
+              </div>
+              <div className="mt-5">
+                <div className="flex justify-between gap-3 md:gap-9 mb-6">
+                  <div className="font-medium text-[#00D390] flex flex-col items-center md:items-start gap-1.5 ">
+                    <div className="md:h-10 h-5">
+                      <img className="h-full" src={downloadIcon} alt="" />
+                    </div>
+                    <p className="text-[#001931] text-[14px] md:text-[16px]">
+                      Downloads
+                    </p>
+                    <span className="md:text-4xl text-xl font-extrabold text-[#001931]">
+                      {downloads}
+                    </span>
+                  </div>
+
+                  <div className="font-medium text-[#00D390] flex flex-col items-center md:items-start gap-1.5 ">
+                    <div className="md:h-10 h-5">
+                      <img className="h-full" src={ratingIcon} alt="" />
+                    </div>
+                    <p className="text-[#001931] text-[14px] md:text-[16px]">
+                      Average Ratings
+                    </p>
+                    <span className="md:text-4xl text-xl font-extrabold text-[#001931]">
+                      {ratingAvg}
+                    </span>
+                  </div>
+                  <div className="font-medium text-[#00D390] flex flex-col items-center md:items-start gap-1.5 ">
+                    <div className="md:h-10 h-5">
+                      <img className="h-full" src={iconReview} alt="" />
+                    </div>
+                    <p className="text-[#001931] text-[14px] md:text-[16px]">
+                      Total Reviews
+                    </p>
+                    <span className="md:text-4xl text-xl font-extrabold text-[#001931]">
+                      {reviews}
+                    </span>
+                  </div>
+                </div>
+                <button className="text-[#FFFFFF] bg-[#00D390] px-7 py-2 rounded-[6px] cursor-pointer ">
+                  Install Now ({size} MB)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* charts */}
+        <div className=" h-[500px] py-10 border-b-1 border-[#001931]">
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart
+              layout="vertical"
+              width={500}
+              height={400}
+              data={ratings}
+              margin={{
+                top: 20,
+                right: 20,
+                bottom: 20,
+                left: 20,
+              }}
+            >
+              <CartesianGrid stroke="#f5f5f5" />
+              <XAxis type="number" />
+              <YAxis dataKey="name" type="category" scale="band" />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="count" barSize={40} fill="#413ea0" />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="mt-10">
+          <h3 className="text-2xl font-semibold text-[#001931] ">
+            Description
+          </h3>
+          <p className="text-[#627382] mt-6">{description}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AppDetails;

@@ -4,17 +4,15 @@ import logo from "../assets/logo.png";
 import github from "../assets/github.png";
 
 const Navbar = () => {
+  const navLinksClass =
+    "font-medium text-black px-4 py-2 rounded-md transition duration-300 hover:bg-gradient-to-r hover:from-[#632EE3] hover:to-[#9F62F2] hover:text-white";
+
   const links = [
-    <li className="font-medium text-[#000000]" key={"home"}>
-      <NavLink to="/">Home</NavLink>
-    </li>,
-    <li className="font-medium text-[#000000]" key={"apps"}>
-      <NavLink to="/apps">Apps</NavLink>
-    </li>,
-    <li className="font-medium text-[#000000]" key={"installation"}>
-      <NavLink to="/installation">Installation</NavLink>
-    </li>,
+    { name: "Home", path: "/" },
+    { name: "Apps", path: "/apps" },
+    { name: "Installation", path: "/installation" },
   ];
+
   return (
     <div className="navbar md:w-10/12 mx-auto">
       <div className="navbar-start">
@@ -40,15 +38,46 @@ const Navbar = () => {
             tabIndex={0}
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
-            {links}
+            {links.map((link, index) => (
+              <li key={index}>
+                <NavLink
+                  to={link.path}
+                  className={({ isActive }) =>
+                    isActive
+                      ? `${navLinksClass} bg-gradient-to-r from-[#632EE3] to-[#9F62F2] text-white`
+                      : navLinksClass
+                  }
+                >
+                  {link.name}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </div>
-        <Link className="text-xl bg-linear-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent h-10 flex items-center font-bold">
+        <Link
+          to="/"
+          className="text-xl bg-linear-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent h-10 flex items-center font-bold"
+        >
           <img className="h-full" src={logo} alt="" /> HERO.IO
         </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">{links}</ul>
+        <ul className="menu menu-horizontal px-1">
+          {links.map((link, index) => (
+            <li className="md:mr-3" key={index}>
+              <NavLink
+                to={link.path}
+                className={({ isActive }) =>
+                  isActive
+                    ? `${navLinksClass} bg-gradient-to-r from-[#632EE3] to-[#9F62F2] text-white`
+                    : navLinksClass
+                }
+              >
+                {link.name}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="navbar-end">
         <a

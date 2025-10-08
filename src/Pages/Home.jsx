@@ -1,7 +1,7 @@
 import React from "react";
 import Banner from "../Components/Banner";
 import StatesSection from "../Components/StatesSection";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import AppCard from "../Components/AppCard";
 
 const Home = () => {
@@ -12,17 +12,25 @@ const Home = () => {
       <Banner></Banner>
       <StatesSection></StatesSection>
 
-      <div className="mt-20">
-        <h1 className="text-5xl font-bold text-[#001931] text-center ">
+      <div className="pt-20 px-4 md:px-0 flex flex-col items-center bg-[#f5f5f5]">
+        <h1 className="text-2xl md:text-5xl font-bold text-[#001931] text-center">
           Trending Apps
         </h1>
-        <p className="text-lg text-[#627382] text-center mt-4 mb-10">
+        <p className="text-sm md:text-lg text-[#627382] mt-4 mb-10 ">
           Explore All Trending Apps on the Market developed by us
         </p>
-        <div className="grid grid-cols-4 gap-6 md:w-10/12 mx-auto ">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 md:w-10/12 mx-auto">
           {trendingApps.map((app) => (
             <AppCard key={app.id} app={app}></AppCard>
           ))}
+        </div>
+
+        <div className="mt-10 mb-15">
+          <Link to="/apps">
+            <button className="bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-[#FFFFFF] font-semibold py-2 px-7 rounded-[6px]">
+              Show All
+            </button>
+          </Link>
         </div>
       </div>
     </div>
