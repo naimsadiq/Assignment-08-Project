@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useLoaderData } from "react-router";
 import AppCard from "../Components/AppCard";
 import { Search } from "lucide-react";
-import AppNotFound from "../Components/AppNotFound";
+import NoAppsFound from "../Components/NoAppsFound";
 
 const Apps = () => {
   const appsData = useLoaderData();
@@ -46,7 +46,7 @@ const Apps = () => {
               <AppCard key={app.id} app={app}></AppCard>
             ))
           ) : (
-            <AppNotFound setSearch={setSearch}></AppNotFound>
+            <NoAppsFound setSearch={setSearch}></NoAppsFound>
           )}
         </div>
       </div>

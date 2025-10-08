@@ -4,7 +4,7 @@ import ratingIcon from "../assets/icon-ratings.png";
 import { useNavigate } from "react-router";
 
 const AppCard = ({ app }) => {
-  const { image, downloads, ratingAvg, title, id } = app;
+  const { image, downloadsSTR, ratingAvg, title, id } = app;
 
   const navigate = useNavigate();
   const handleNavigate = () => {
@@ -24,7 +24,7 @@ const AppCard = ({ app }) => {
         <div className="flex justify-between ">
           <span className="font-medium text-[#00D390] bg-[#F1F5E8] flex items-center justify-center gap-1.5 h-4 py-4 px-6">
             <img className="h-4" src={downloadIcon} alt="" />
-            {downloads}
+            {downloadsSTR}
           </span>
           <span className="font-medium text-[#FF8811] bg-[#FFF0E1] flex items-center justify-center gap-1.5 h-4 py-4 px-6">
             <img className="h-4" src={ratingIcon} alt="" />

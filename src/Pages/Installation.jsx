@@ -1,10 +1,29 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import InstalledAppsCard from "../Components/InstalledAppsCard";
+import { getInstalledApp } from "../Utility/LocalStorage";
 
 const Installation = () => {
+  const [installedApp, setInstalledApp] = useState([]);
+  const [sortOrder, setSortOrder] = useState("none");
+
+  const sortedApps = (() => {
+    if (sortOrder === "asc") {
+      return [...installedApp].sort((a, b) => a.downloads - b.downloads);
+    } else if (sortOrder === "desc") {
+      return [...installedApp].sort((a, b) => b.downloads - a.downloads);
+    } else {
+      return installedApp;
+    }
+  })();
+
+  useEffect(() => {
+    const storedAppData = getInstalledApp();
+    setInstalledApp(storedAppData);
+  }, []);
+
   return (
     <div>
-      <div className="pt-20 px-4 md:px-0 flex flex-col items-center bg-[#f5f5f5]">
+      <div className="py-20 px-4 md:px-0 flex flex-col items-center bg-[#f5f5f5]">
         <h1 className="text-2xl md:text-5xl font-bold text-[#001931] text-center">
           Your Installed Apps
         </h1>
@@ -13,21 +32,32 @@ const Installation = () => {
         </p>
         <div className="flex justify-between items-center md:w-10/12 pb-4">
           <h3 className="text-2xl font-bold text-[#001931]">
-            (132) Apps Found
+            ({sortedApps.length}) Apps Found
           </h3>
           <fieldset className="fieldset">
-            <select defaultValue="Pick a browser" className="select">
-              <option disabled={true}>Sort By Size</option>
-              <option>Chrome</option>
-              <option>FireFox</option>
+            <select
+              onChange={(e) => setSortOrder(e.target.value)}
+              value={sortOrder}
+              className="select"
+            >
+              <option value="none" disabled={true}>
+                Sort By Size
+              </option>
+              <option value="asc">Low - High</option>
+              <option value="desc">High - Low</option>
             </select>
           </fieldset>
         </div>
-        <div className="space-x-3.5 md:w-10/12 mx-auto">
-          {/* {appsData.map((app) => (
-            <AppCard key={app.id} app={app}></AppCard>
-          ))} */}
-          <InstalledAppsCard></InstalledAppsCard>
+        <div className="space-y-3.5 md:w-10/12 mx-auto">
+          {sortedApps.map((app) => (
+            <InstalledAppsCard
+              key={app.id}
+              app={app}
+              installedApp={installedApp}
+              setInstalledApp={setInstalledApp}
+            ></InstalledAppsCard>
+          ))}
+          {/* <InstalledAppsCard></InstalledAppsCard> */}
         </div>
       </div>
     </div>

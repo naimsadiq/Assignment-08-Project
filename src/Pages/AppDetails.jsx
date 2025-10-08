@@ -1,29 +1,59 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import downloadIcon from "../assets/icon-downloads.png";
 import ratingIcon from "../assets/icon-ratings.png";
 import iconReview from "../assets/icon-review.png";
 import { useLoaderData, useParams } from "react-router";
 import {
-  Area,
   Bar,
   CartesianGrid,
   ComposedChart,
   Legend,
-  Line,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { Bounce, toast, ToastContainer } from "react-toastify";
+import AppNotFound from "../Components/AppNotFound";
+import { setInstalledApp } from "../Utility/LocalStorage";
 
 const AppDetails = () => {
+  const [installation, setInstallation] = useState(true);
   const appsData = useLoaderData();
   const { id } = useParams();
   const appData = appsData.find((app) => app.id === parseInt(id));
-  // console.log(appData);
+  // console.log(appData.id);
+
+  useEffect(() => {
+    const installedAppsData = JSON.parse(
+      localStorage.getItem("installationApp")
+    );
+    const isInstalled = installedAppsData.some((a) => a.id === appData.id);
+    setInstallation(!isInstalled);
+  }, [appData.id]);
+
+  if (!appData) {
+    return <AppNotFound></AppNotFound>;
+  }
+  const handleInstallation = (app) => {
+    setInstalledApp(app);
+    setInstallation(false);
+    toast.success("🦄 Installed App!", {
+      position: "top-right",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "light",
+      transition: Bounce,
+    });
+  };
+
   const {
     image,
-    downloads,
+    downloadsSTR,
     ratingAvg,
     companyName,
     title,
@@ -65,7 +95,7 @@ const AppDetails = () => {
                       Downloads
                     </p>
                     <span className="md:text-4xl text-xl font-extrabold text-[#001931]">
-                      {downloads}
+                      {downloadsSTR}
                     </span>
                   </div>
 
@@ -92,8 +122,12 @@ const AppDetails = () => {
                     </span>
                   </div>
                 </div>
-                <button className="text-[#FFFFFF] bg-[#00D390] px-7 py-2 rounded-[6px] cursor-pointer ">
-                  Install Now ({size} MB)
+                <button
+                  onClick={() => handleInstallation(appData)}
+                  disabled={installation === false}
+                  className="text-[#FFFFFF] bg-[#00D390] px-7 py-2 rounded-[6px] disabled:bg-[#00D39060] disabled:cursor-not-allowed cursor-pointer "
+                >
+                  {installation ? `Install Now (${size} MB)` : "Installed"}
                 </button>
               </div>
             </div>
@@ -130,6 +164,20 @@ const AppDetails = () => {
           <p className="text-[#627382] mt-6">{description}</p>
         </div>
       </div>
+
+      <ToastContainer
+        position="right-center"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        transition={Bounce}
+      />
     </div>
   );
 };

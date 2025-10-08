@@ -1,12 +1,18 @@
 import React from "react";
 import Banner from "../Components/Banner";
 import StatesSection from "../Components/StatesSection";
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import AppCard from "../Components/AppCard";
 
 const Home = () => {
   const appsData = useLoaderData();
   const trendingApps = appsData.slice(0, 8);
+
+  const navigate = useNavigate();
+  const handleNavigate = () => {
+    window.scrollTo(0, 0);
+    navigate("/apps");
+  };
   return (
     <div>
       <Banner></Banner>
@@ -26,11 +32,18 @@ const Home = () => {
         </div>
 
         <div className="mt-10 mb-15">
-          <Link to="/apps">
-            <button className="bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-[#FFFFFF] font-semibold py-2 px-7 rounded-[6px]">
+          {/* <Link to="/apps">
+            <button className="bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-[#FFFFFF] font-semibold py-2 px-7 rounded-[6px] cursor-pointer">
               Show All
             </button>
-          </Link>
+          </Link> */}
+
+          <button
+            onClick={handleNavigate}
+            className="bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-[#FFFFFF] font-semibold py-2 px-7 rounded-[6px] cursor-pointer"
+          >
+            Show All
+          </button>
         </div>
       </div>
     </div>
