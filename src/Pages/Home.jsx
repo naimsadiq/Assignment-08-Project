@@ -1,10 +1,13 @@
 import React from "react";
 import Banner from "../Components/Banner";
 import StatesSection from "../Components/StatesSection";
-import { useLoaderData, useNavigate } from "react-router";
+import { useLoaderData, useNavigate, useNavigation } from "react-router";
 import AppCard from "../Components/AppCard";
+import { ScaleLoader } from "react-spinners";
 
 const Home = () => {
+  const navigation = useNavigation();
+  const isLoading = navigation.state === "loading";
   const appsData = useLoaderData();
   const trendingApps = appsData.slice(0, 8);
 
@@ -15,6 +18,11 @@ const Home = () => {
   };
   return (
     <div>
+      {isLoading && (
+        <div className="flex justify-center items-center h-screen">
+          <ScaleLoader color="#00D390" />
+        </div>
+      )}
       <Banner></Banner>
       <StatesSection></StatesSection>
 
