@@ -39,7 +39,7 @@ const Apps = () => {
         <p className="text-sm md:text-lg text-[#627382] mt-4 mb-10 text-center">
           Explore All Apps on the Market developed by us. We code for Millions
         </p>
-        <div className="flex justify-between items-center md:w-10/12 pb-4 ">
+        <div className="flex md:flex-row flex-col-reverse gap-5 md:gap-0 justify-between items-center md:w-10/12 pb-4 ">
           <h3 className="text-2xl font-bold text-[#001931]">
             ({searchedApps.length}) Apps Found
           </h3>

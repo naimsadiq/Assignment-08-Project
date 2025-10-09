@@ -14,7 +14,6 @@ import {
   YAxis,
 } from "recharts";
 import { Bounce, toast, ToastContainer } from "react-toastify";
-import AppNotFound from "../Components/AppNotFound";
 import { setInstalledApp } from "../Utility/LocalStorage";
 import { ScaleLoader } from "react-spinners";
 
@@ -29,17 +28,13 @@ const AppDetails = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    const installedAppsData = JSON.parse(
-      localStorage.getItem("installationApp")
-    );
-    const isInstalled = installedAppsData.some((a) => a.id === appData.id);
+    const installedAppsData =
+      JSON.parse(localStorage.getItem("installationApp")) || [];
+    const isInstalled = installedAppsData?.some((a) => a.id === appData.id);
     setInstallation(!isInstalled);
     setTimeout(() => setIsLoading(false), 300);
   }, [appData.id]);
 
-  if (!appData) {
-    return <AppNotFound></AppNotFound>;
-  }
   const handleInstallation = (app) => {
     setInstalledApp(app);
     setInstallation(false);

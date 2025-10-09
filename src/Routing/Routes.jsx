@@ -26,7 +26,7 @@ const router = createBrowserRouter([
         path: "/apps-details/:id",
         loader: () => fetch("/appsData.json").then((res) => res.json()),
         Component: AppDetails,
-        // errorElement: <AppNotFound />,
+        errorElement: <AppNotFound />,
       },
       {
         path: "/installation",

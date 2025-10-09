@@ -10,10 +10,10 @@ const AppNotFound = () => {
   };
   return (
     <div className="col-span-4 flex flex-col items-center py-20 mx-auto">
-      <div className="h-[300px]">
+      <div className="md:h-[300px] px-8 md:px-0">
         <img className="h-full" src={notFound} alt="" />
       </div>
-      <h2 className="text-5xl font-semibold text-[#001931] my-7 ">
+      <h2 className="md:text-5xl text-2xl font-semibold text-[#001931] my-7 ">
         OPPS!! APP NOT FOUND
       </h2>
       <button

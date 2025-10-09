@@ -4,10 +4,10 @@ import { Link } from "react-router";
 const PageNotFound = () => {
   return (
     <div className="col-span-4 flex flex-col items-center py-20 mx-auto">
-      <div className="h-[300px]">
+      <div className="md:h-[300px] px-6 md:px-0">
         <img className="h-full" src={errorPage} alt="" />
       </div>
-      <h2 className="text-5xl font-semibold text-[#001931] my-7 ">
+      <h2 className="md:text-5xl text-2xl font-semibold text-[#001931] my-7 ">
         Oops, page not found!
       </h2>
       <Link to="/apps">
