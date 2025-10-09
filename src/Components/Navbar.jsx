@@ -56,7 +56,7 @@ const Navbar = () => {
         </div>
         <Link
           to="/"
-          className="text-xl bg-linear-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent h-10 flex items-center font-bold"
+          className="text-xl bg-linear-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent md:h-10 h-7 flex items-center font-bold"
         >
           <img className="h-full" src={logo} alt="" /> HERO.IO
         </Link>
@@ -83,7 +83,7 @@ const Navbar = () => {
         <a
           href="https://github.com/naimsadiq"
           target="blank"
-          className="bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-[#FFFFFF] font-semibold py-2 px-5 rounded-[6px] flex gap-[4px] items-center "
+          className="bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-[#FFFFFF] font-semibold md:py-2 md:px-5 py-1.5 px-4 rounded-[6px] flex gap-[4px] items-center "
         >
           {" "}
           <img className="w-5" src={github} alt="" />
