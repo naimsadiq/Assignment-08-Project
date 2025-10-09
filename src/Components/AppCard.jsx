@@ -8,6 +8,7 @@ const AppCard = ({ app }) => {
 
   const navigate = useNavigate();
   const handleNavigate = () => {
+    window.scrollTo(0, 0);
     navigate(`/apps-details/${id}`);
   };
 

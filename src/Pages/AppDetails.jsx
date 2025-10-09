@@ -16,20 +16,25 @@ import {
 import { Bounce, toast, ToastContainer } from "react-toastify";
 import AppNotFound from "../Components/AppNotFound";
 import { setInstalledApp } from "../Utility/LocalStorage";
+import { ScaleLoader } from "react-spinners";
 
 const AppDetails = () => {
   const [installation, setInstallation] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+
   const appsData = useLoaderData();
   const { id } = useParams();
   const appData = appsData.find((app) => app.id === parseInt(id));
   // console.log(appData.id);
 
   useEffect(() => {
+    setIsLoading(true);
     const installedAppsData = JSON.parse(
       localStorage.getItem("installationApp")
     );
     const isInstalled = installedAppsData.some((a) => a.id === appData.id);
     setInstallation(!isInstalled);
+    setTimeout(() => setIsLoading(false), 300);
   }, [appData.id]);
 
   if (!appData) {
@@ -62,6 +67,14 @@ const AppDetails = () => {
     description,
     ratings,
   } = appData;
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center pt-30">
+        <ScaleLoader color="#00D390" />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#f5f5f5] pb-10">

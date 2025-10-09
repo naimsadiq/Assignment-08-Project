@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import InstalledAppsCard from "../Components/InstalledAppsCard";
 import { getInstalledApp } from "../Utility/LocalStorage";
+import { ScaleLoader } from "react-spinners";
 
 const Installation = () => {
   const [installedApp, setInstalledApp] = useState([]);
   const [sortOrder, setSortOrder] = useState("none");
+  const [isLoading, setIsLoading] = useState(false);
 
   const sortedApps = (() => {
     if (sortOrder === "asc") {
@@ -17,9 +19,11 @@ const Installation = () => {
   })();
 
   useEffect(() => {
+    setIsLoading(true);
     const storedAppData = getInstalledApp();
+    setTimeout(() => setIsLoading(false), 500);
     setInstalledApp(storedAppData);
-  }, []);
+  }, [sortOrder]);
 
   return (
     <div>
@@ -49,14 +53,20 @@ const Installation = () => {
           </fieldset>
         </div>
         <div className="space-y-3.5 md:w-10/12 mx-auto">
-          {sortedApps.map((app) => (
-            <InstalledAppsCard
-              key={app.id}
-              app={app}
-              installedApp={installedApp}
-              setInstalledApp={setInstalledApp}
-            ></InstalledAppsCard>
-          ))}
+          {isLoading ? (
+            <div className="flex justify-center items-center">
+              <ScaleLoader color="#00D390" />
+            </div>
+          ) : (
+            sortedApps.map((app) => (
+              <InstalledAppsCard
+                key={app.id}
+                app={app}
+                installedApp={installedApp}
+                setInstalledApp={setInstalledApp}
+              ></InstalledAppsCard>
+            ))
+          )}
           {/* <InstalledAppsCard></InstalledAppsCard> */}
         </div>
       </div>

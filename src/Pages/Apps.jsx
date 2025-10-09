@@ -1,19 +1,33 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLoaderData } from "react-router";
 import AppCard from "../Components/AppCard";
 import { Search } from "lucide-react";
 import NoAppsFound from "../Components/NoAppsFound";
+import { ScaleLoader } from "react-spinners";
 
 const Apps = () => {
   const appsData = useLoaderData();
   const [search, setSearch] = useState("");
-  const searchValue = search.trim().toLowerCase();
+  const [isLoading, setIsLoading] = useState(false);
+  const [searchedApps, setSearchedApps] = useState(appsData);
 
-  const searchedApps = searchValue
-    ? appsData.filter((app) =>
-        app.title.trim().toLowerCase().includes(searchValue)
-      )
-    : appsData;
+  const searchValue = search.trim().toLowerCase();
+  useEffect(() => {
+    setIsLoading(true);
+
+    const searchTimer = setTimeout(() => {
+      const searchedApps = searchValue
+        ? appsData.filter((app) =>
+            app.title.trim().toLowerCase().includes(searchValue)
+          )
+        : appsData;
+
+      setSearchedApps(searchedApps);
+      setIsLoading(false);
+    }, 300);
+
+    return () => clearTimeout(searchTimer);
+  }, [searchValue, appsData]);
 
   // console.log(searchedApps);
   return (
@@ -41,7 +55,11 @@ const Apps = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 md:w-10/12 mx-auto">
-          {searchedApps.length > 0 ? (
+          {isLoading ? (
+            <div className="col-span-4 flex flex-col items-center py-20 mx-auto">
+              <ScaleLoader color="#00D390" />
+            </div>
+          ) : searchedApps.length > 0 ? (
             searchedApps.map((app) => (
               <AppCard key={app.id} app={app}></AppCard>
             ))

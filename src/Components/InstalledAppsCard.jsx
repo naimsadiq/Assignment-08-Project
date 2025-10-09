@@ -4,7 +4,6 @@ import ratingIcon from "../assets/icon-ratings.png";
 import { Bounce, toast } from "react-toastify";
 const InstalledAppsCard = ({ app, installedApp, setInstalledApp }) => {
   const { image, downloadsSTR, ratingAvg, title, size } = app;
-
   const handleUninstall = (id) => {
     toast("🦄 Uninstalled App!", {
       position: "top-right",
