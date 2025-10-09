@@ -13,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Bounce, toast, ToastContainer } from "react-toastify";
+import { Bounce, toast } from "react-toastify";
 import { setInstalledApp } from "../Utility/LocalStorage";
 import { ScaleLoader } from "react-spinners";
 
@@ -172,20 +172,6 @@ const AppDetails = () => {
           <p className="text-[#627382] mt-6">{description}</p>
         </div>
       </div>
-
-      <ToastContainer
-        position="right-center"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-        transition={Bounce}
-      />
     </div>
   );
 };

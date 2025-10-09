@@ -5,6 +5,10 @@ import { Bounce, toast } from "react-toastify";
 const InstalledAppsCard = ({ app, installedApp, setInstalledApp }) => {
   const { image, downloadsSTR, ratingAvg, title, size } = app;
   const handleUninstall = (id) => {
+    const updatedAppsData = installedApp.filter((a) => a.id !== id);
+    localStorage.setItem("installationApp", JSON.stringify(updatedAppsData));
+    setInstalledApp(updatedAppsData);
+
     toast("🦄 Uninstalled App!", {
       position: "top-right",
       autoClose: 3000,
@@ -13,9 +17,6 @@ const InstalledAppsCard = ({ app, installedApp, setInstalledApp }) => {
       theme: "light",
       transition: Bounce,
     });
-    const updatedAppsData = installedApp.filter((a) => a.id !== id);
-    localStorage.setItem("installationApp", JSON.stringify(updatedAppsData));
-    setInstalledApp(updatedAppsData);
   };
   return (
     <div>

@@ -10,6 +10,14 @@ const Root = () => {
   const isLoading = navigation.state === "loading";
   return (
     <div>
+      <Header></Header>
+      {isLoading && (
+        <div className="flex justify-center items-center h-screen">
+          <ScaleLoader color="#00D390" />
+        </div>
+      )}
+      <Outlet></Outlet>
+      <Footer></Footer>
       <ToastContainer
         position="top-right"
         autoClose={5000}
@@ -23,14 +31,6 @@ const Root = () => {
         theme="light"
         transition={Bounce}
       />
-      <Header></Header>
-      {isLoading && (
-        <div className="flex justify-center items-center h-screen">
-          <ScaleLoader color="#00D390" />
-        </div>
-      )}
-      <Outlet></Outlet>
-      <Footer></Footer>
     </div>
   );
 };
